@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Downloads · VaultBook and Statement Studio</title>
+<meta name="description" content="Download the full source of the latest VaultBook and the latest PDF Statement Studio. The links always serve the newest version.">
+<link rel="canonical" href="https://dixi7t.github.io/download/">
+<link rel="icon" href="/VaultBook/app/icons/icon-192.png">
+<style>
+  :root {
+    --bg: #f2f2f7; --card: #fff; --text: #1c1c1e; --muted: #5d6170; --line: #dfe1e8;
+    --accent: #2452c7; --accent-hover: #1f47ad; --accent-soft: #e4ebfb; --on-accent: #fff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #000; --card: #1c1c1e; --text: #f2f2f7; --muted: #a1a4b0; --line: #2e2f36;
+      --accent: #7fa2f5; --accent-hover: #9db8fa; --accent-soft: #1a2a52; --on-accent: #0b1530;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: var(--bg); color: var(--text); }
+  main { max-width: 720px; margin: 0 auto; padding: 48px 20px 64px; }
+  h1 { font-size: 2rem; line-height: 1.2; margin: 0; }
+  .lede { color: var(--muted); margin: 10px 0 28px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 24px; margin-bottom: 20px; }
+  .card header { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+  .card header img, .card header .glyph { width: 52px; height: 52px; border-radius: 12px; flex: none; }
+  .glyph { display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
+  .glyph svg { width: 28px; height: 28px; }
+  h2 { font-size: 1.35rem; margin: 0; line-height: 1.25; }
+  .version { color: var(--muted); font-size: .95rem; margin: 2px 0 0; min-height: 1.5em; }
+  .card p { margin: 8px 0 0; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 10px;
+         font-weight: 600; font-size: 1rem; text-decoration: none; border: 1px solid transparent; }
+  .btn svg { width: 20px; height: 20px; flex: none; }
+  .btn.primary { background: var(--accent); color: var(--on-accent); }
+  .btn.primary:hover { background: var(--accent-hover); }
+  .btn.secondary { background: transparent; color: var(--accent); border-color: var(--line); }
+  .btn.secondary:hover { background: var(--accent-soft); }
+  .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .small { color: var(--muted); font-size: .9rem; }
+  details { margin-top: 16px; }
+  summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+  details ul, details ol { margin: 8px 0 0; padding-left: 1.2em; }
+  details li { margin: 4px 0; }
+  a { color: var(--accent); }
+  footer { margin-top: 28px; color: var(--muted); font-size: .9rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Downloads</h1>
+  <p class="lede">Every link on this page always serves the newest version. Each time a change is
+    pushed to GitHub, the download updates by itself, so there is nothing to wait for.</p>
+
+  <!-- VaultBook -->
+  <section class="card" aria-labelledby="vb-title">
+    <header>
+      <img src="/VaultBook/app/icons/icon-192.png" alt="" width="52" height="52">
+      <div>
+        <h2 id="vb-title">Latest VaultBook</h2>
+        <p class="version" id="vb-ver" aria-live="polite">Newest version</p>
+      </div>
+    </header>
+    <p>Double-entry bookkeeping for US small businesses that runs entirely on your computer.
+      No installation, no internet, no account.</p>
+    <div class="actions">
+      <!-- Works without JavaScript: always the newest source on the main branch. -->
+      <a class="btn primary" id="vb-dl" href="https://github.com/dixi7t/VaultBook/archive/refs/heads/main.zip" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        Download full source (.zip)
+      </a>
+      <a class="btn secondary" href="/VaultBook/">Open in browser</a>
+    </div>
+    <details id="vb-notes" hidden>
+      <summary id="vb-notes-title">What's new</summary>
+      <ul id="vb-notes-list"></ul>
+      <p class="small"><a href="https://github.com/dixi7t/VaultBook/blob/main/app/CHANGELOG.txt">Full changelog</a></p>
+    </details>
+    <details>
+      <summary>How to run it</summary>
+      <ol>
+        <li>Extract the zip to any folder.</li>
+        <li>Open the <code>app</code> folder and double-click <code>index.html</code>.</li>
+        <li>Use Google Chrome or Microsoft Edge in a normal window (not InPrivate or Incognito).</li>
+      </ol>
+    </details>
+  </section>
+
+  <!-- PDF / Statement Studio -->
+  <section class="card" aria-labelledby="pdf-title">
+    <header>
+      <span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>
+      <div>
+        <h2 id="pdf-title">Latest PDF</h2>
+        <p class="version" id="pdf-ver" aria-live="polite">Statement Studio · newest version</p>
+      </div>
+    </header>
+    <p>Turn bank statement PDFs into clean spreadsheets, offline in your browser.</p>
+    <div class="actions">
+      <a class="btn primary" href="https://dixi7t.github.io/pdf/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg>
+        Open Latest PDF
+      </a>
+      <a class="btn secondary" href="https://github.com/dixi7t/pdf/archive/refs/heads/main.zip" download>Download full source (.zip)</a>
+    </div>
+  </section>
+
+  <footer>Source on GitHub: <a href="https://github.com/dixi7t/VaultBook">VaultBook</a> ·
+    <a href="https://github.com/dixi7t/pdf">PDF</a></footer>
+</main>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function fmtDate(d) {
+    d = typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d) ? new Date(d + 'T12:00:00') : new Date(d);
+    return isNaN(d) ? '' : d.toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
+  }
+
+  // VaultBook: version, date and notes from the top entry of the changelog on main.
+  // raw.githubusercontent.com has no API rate limit, so this works for every visitor.
+  fetch('https://raw.githubusercontent.com/dixi7t/VaultBook/main/app/CHANGELOG.txt', { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+    .then(function (text) {
+      var lines = text.split(/\r?\n/);
+      var head = /^(\d+\.\d+(?:\.\d+)?)\s+\((\d{4}-\d{2}-\d{2})\)\s*(.*)$/;
+      var start = -1, m;
+      for (var i = 0; i < lines.length; i++) { if ((m = head.exec(lines[i]))) { start = i; break; } }
+      if (start < 0) return;
+      $('vb-ver').textContent = 'Version ' + m[1] + ' · updated ' + fmtDate(m[2]);
+      $('vb-dl').setAttribute('aria-label', 'Download VaultBook ' + m[1] + ' full source as a zip file');
+      if (m[3]) $('vb-notes-title').textContent = "What's new in " + m[1] + ': ' + m[3];
+      var items = [], cur = null;
+      for (var j = start + 1; j < lines.length; j++) {
+        var l = lines[j];
+        if (head.test(l)) break;
+        if (/^\s*-{5,}\s*$/.test(l)) continue;
+        var b = /^\s*\*\s+(.*)$/.exec(l);
+        if (b) { cur = b[1]; items.push(cur); }
+        else if (cur !== null && l.trim()) { items[items.length - 1] += ' ' + l.trim(); }
+        else if (!l.trim()) { cur = null; }
+      }
+      if (items.length) {
+        items.slice(0, 8).forEach(function (t) { var li = document.createElement('li'); li.textContent = t; $('vb-notes-list').appendChild(li); });
+        $('vb-notes').hidden = false;
+      }
+    })
+    .catch(function () {});
+
+  // PDF: version from the page title (first 4 KB only; the page itself is large),
+  // date from the latest commit on main. Either may fail quietly.
+  var pdfVer = '', pdfDate = '';
+  function showPdf() {
+    var parts = ['Statement Studio'];
+    if (pdfVer) parts.push('version ' + pdfVer);
+    if (pdfDate) parts.push('updated ' + pdfDate);
+    $('pdf-ver').textContent = parts.length > 1 ? parts.join(' · ') : 'Statement Studio · newest version';
+  }
+  fetch('https://raw.githubusercontent.com/dixi7t/pdf/main/index.html', { headers: { Range: 'bytes=0-4095' }, cache: 'no-store' })
+    .then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      // Read only the start, even if the server ignores Range, then stop the download.
+      if (!r.body || !r.body.getReader) return r.text();
+      var reader = r.body.getReader(), dec = new TextDecoder(), acc = '';
+      function pump() {
+        return reader.read().then(function (x) {
+          if (!x.done) acc += dec.decode(x.value, { stream: true });
+          if (x.done || acc.length >= 4096) { reader.cancel().catch(function () {}); return acc; }
+          return pump();
+        });
+      }
+      return pump();
+    })
+    .then(function (t) { var m = /<title>[^<]*?\bV(\d+(?:\.\d+)+)/i.exec(t.slice(0, 8192)); if (m) { pdfVer = m[1]; showPdf(); } })
+    .catch(function () {});
+  fetch('https://api.github.com/repos/dixi7t/pdf/commits/main', { headers: { Accept: 'application/vnd.github+json' } })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (c) { var d = c && c.commit && c.commit.committer && c.commit.committer.date; if (d) { pdfDate = fmtDate(d); showPdf(); } })
+    .catch(function () {});
+})();
+</script>
+</body>
+</html>
