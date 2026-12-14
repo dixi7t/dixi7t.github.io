@@ -149,7 +149,6 @@
   .sig small { display: block; font-size: 13px; color: #7d879b; }
   .sig .name { font-family: Caveat, "Segoe Script", "Brush Script MT", cursive; font-size: 40px; line-height: 1; color: var(--gold); display: inline-block; transform: rotate(-3deg); margin: 6px 0 4px; }
   .sig a { color: #c5cbd8; font-size: 14px; }
-  .legal { grid-column: 1 / -1; border-top: 1px solid var(--navy-line); padding-top: 24px; font-size: 13px; color: #7d879b; }
   @media (max-width: 760px) { footer .wrap { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
 
   /* Password dialog */
@@ -304,7 +303,6 @@
         <li><a href="https://github.com/dixi7t/pdf">Statement Studio source</a></li>
       </ul>
     </div>
-    <p class="legal">© <span id="yr">2026</span> Dixit. VaultBook is independent software and is not affiliated with Intuit or QuickBooks.</p>
   </div>
 </footer>
 
@@ -330,7 +328,6 @@
     d = typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d) ? new Date(d + 'T12:00:00') : new Date(d);
     return isNaN(d) ? '' : d.toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
   };
-  $('yr').textContent = new Date().getFullYear();
 
   // Download password. A static page can't keep a secret, so this is a soft gate: it stores only
   // a SHA-256 hash and keeps the zip addresses out of the page's links.
