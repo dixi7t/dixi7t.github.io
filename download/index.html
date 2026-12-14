@@ -3,185 +3,419 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Downloads · VaultBook and Statement Studio</title>
-<meta name="description" content="Download the full source of the latest VaultBook and the latest PDF Statement Studio. The links always serve the newest version.">
+<title>Download VaultBook</title>
+<meta name="description" content="Download the latest VaultBook, offline double-entry bookkeeping for US small businesses. Always the newest build, straight from GitHub.">
 <link rel="canonical" href="https://dixi7t.github.io/download/">
 <link rel="icon" href="/VaultBook/app/icons/icon-192.png">
+<meta property="og:title" content="Download VaultBook">
+<meta property="og:description" content="Offline double-entry bookkeeping for US small businesses. Free download, always the newest build.">
+<meta property="og:image" content="https://dixi7t.github.io/download/vaultbook-dashboard.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #f2f2f7; --card: #fff; --text: #1c1c1e; --muted: #5d6170; --line: #dfe1e8;
-    --accent: #2452c7; --accent-hover: #1f47ad; --accent-soft: #e4ebfb; --on-accent: #fff;
+    --navy: #121722; --navy-2: #1b2232; --navy-line: #2a3347;
+    --gold: #f4c95d; --gold-hover: #f7d57e;
+    --blue: #2452c7;
+    --bg: #ffffff; --soft: #f5f6f9; --ink: #121722; --muted: #5a6275; --line: #e3e6ed;
   }
   @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #000; --card: #1c1c1e; --text: #f2f2f7; --muted: #a1a4b0; --line: #2e2f36;
-      --accent: #7fa2f5; --accent-hover: #9db8fa; --accent-soft: #1a2a52; --on-accent: #0b1530;
-    }
+    :root { --bg: #0d1119; --soft: #131927; --ink: #eef0f5; --muted: #9aa3b5; --line: #242c3d; --blue: #7fa2f5; }
   }
-  * { box-sizing: border-box; }
-  body { margin: 0; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-         background: var(--bg); color: var(--text); }
-  main { max-width: 720px; margin: 0 auto; padding: 48px 20px 64px; }
-  h1 { font-size: 2rem; line-height: 1.2; margin: 0; }
-  .lede { color: var(--muted); margin: 10px 0 28px; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 24px; margin-bottom: 20px; }
-  .card header { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
-  .card header img, .card header .glyph { width: 52px; height: 52px; border-radius: 12px; flex: none; }
-  .glyph { display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
-  .glyph svg { width: 28px; height: 28px; }
-  h2 { font-size: 1.35rem; margin: 0; line-height: 1.25; }
-  .version { color: var(--muted); font-size: .95rem; margin: 2px 0 0; min-height: 1.5em; }
-  .card p { margin: 8px 0 0; }
-  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
-  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 10px;
-         font-weight: 600; font-size: 1rem; text-decoration: none; border: 1px solid transparent; }
-  .btn svg { width: 20px; height: 20px; flex: none; }
-  .btn.primary { background: var(--accent); color: var(--on-accent); }
-  .btn.primary:hover { background: var(--accent-hover); }
-  .btn.secondary { background: transparent; color: var(--accent); border-color: var(--line); }
-  .btn.secondary:hover { background: var(--accent-soft); }
-  .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-  .small { color: var(--muted); font-size: .9rem; }
-  details { margin-top: 16px; }
-  summary { cursor: pointer; color: var(--accent); font-weight: 600; }
-  details ul, details ol { margin: 8px 0 0; padding-left: 1.2em; }
-  details li { margin: 4px 0; }
-  a { color: var(--accent); }
-  footer { margin-top: 28px; color: var(--muted); font-size: .9rem; }
+  * { box-sizing: border-box; min-width: 0; }
+  html { scroll-padding-top: 80px; }
+  body { margin: 0; background: var(--bg); color: var(--ink); overflow-x: clip;
+         font: 16px/1.6 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  a { color: var(--blue); }
+  img { max-width: 100%; display: block; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding-inline: max(5vw, 16px); }
+
+  /* Header */
+  .top { background: var(--navy); border-bottom: 1px solid var(--navy-line); position: sticky; top: 0; z-index: 10; }
+  .top .wrap { display: flex; align-items: center; gap: 24px; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 700; font-size: 18px; }
+  .brand img { width: 32px; height: 32px; border-radius: 8px; }
+  .top nav { margin-left: auto; display: flex; gap: 4px; }
+  .top nav a { color: #c5cbd8; text-decoration: none; font-size: 15px; font-weight: 500; padding: 10px 12px; border-radius: 8px; }
+  .top nav a:hover { color: #fff; background: var(--navy-2); }
+  @media (max-width: 640px) { .top nav a.opt { display: none; } }
+
+  /* Hero */
+  .hero { background: var(--navy); color: #fff; padding: 64px 0 0; overflow: hidden; }
+  .hero .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: center; }
+  .hero h1 { font-size: clamp(36px, 5vw, 54px); line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 18px; font-weight: 800; }
+  .hero p.lede { color: #c5cbd8; font-size: 18px; margin: 0 0 32px; max-width: 34em; }
+  .cta { display: inline-flex; align-items: center; gap: 12px; background: var(--gold); color: var(--navy);
+         font-weight: 700; font-size: 17px; text-decoration: none; padding: 16px 26px; border-radius: 10px;
+         box-shadow: 0 6px 20px rgba(244, 201, 93, .25); }
+  .cta:hover { background: var(--gold-hover); }
+  .cta:focus-visible, .btn:focus-visible, .top nav a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .cta svg { width: 22px; height: 22px; flex: none; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 18px 0 0; padding: 0; list-style: none; color: #9aa3b5; font-size: 14px; }
+  .meta li { display: flex; align-items: center; gap: 6px; }
+  .meta b { color: #fff; font-weight: 600; }
+  .alt { margin: 22px 0 0; font-size: 15px; color: #9aa3b5; }
+  .alt a { color: var(--gold); font-weight: 600; text-decoration: none; }
+  .alt a:hover { text-decoration: underline; }
+  .shot { align-self: end; margin-bottom: -2px; }
+  .frame { background: #2a3347; border-radius: 12px 12px 0 0; padding: 10px 10px 0; box-shadow: 0 30px 80px rgba(0,0,0,.45); }
+  .frame .dots { display: flex; gap: 6px; padding: 2px 4px 10px; }
+  .frame .dots i { width: 10px; height: 10px; border-radius: 50%; background: #48526a; }
+  .frame img { border-radius: 6px 6px 0 0; width: 100%; height: auto; }
+  @media (max-width: 900px) {
+    .hero { padding-top: 44px; }
+    .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  }
+
+  /* Facts strip */
+  .facts { border-bottom: 1px solid var(--line); }
+  .facts .wrap { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .facts .wrap > div { padding: 28px 20px 28px 0; }
+  .facts .wrap > div + div { border-left: 1px solid var(--line); padding-left: 24px; }
+  .facts strong { display: block; font-size: 17px; font-weight: 700; }
+  .facts span { color: var(--muted); font-size: 15px; }
+  @media (max-width: 800px) {
+    .facts .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .facts .wrap > div:nth-child(3) { border-left: 0; padding-left: 0; }
+    .facts .wrap > div:nth-child(n+3) { border-top: 1px solid var(--line); }
+  }
+
+  /* Sections */
+  section.band { padding: 72px 0; }
+  section.band.soft { background: var(--soft); }
+  h2 { font-size: clamp(26px, 3vw, 34px); line-height: 1.15; letter-spacing: -0.01em; margin: 0 0 10px; font-weight: 800; }
+  .sub { color: var(--muted); margin: 0 0 36px; max-width: 40em; }
+  .grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; }
+  @media (max-width: 860px) { .grid2 { grid-template-columns: minmax(0, 1fr); gap: 40px; } }
+
+  /* Steps */
+  .steps { list-style: none; margin: 0; padding: 0; counter-reset: s; }
+  .steps li { counter-increment: s; position: relative; padding: 0 0 26px 56px; }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: -2px; width: 38px; height: 38px; border-radius: 50%;
+                      background: var(--navy); color: var(--gold); font-weight: 700; display: grid; place-items: center; }
+  @media (prefers-color-scheme: dark) { .steps li::before { background: var(--gold); color: var(--navy); } }
+  .steps li:not(:last-child)::after { content: ""; position: absolute; left: 18px; top: 42px; bottom: 6px; width: 2px; background: var(--line); }
+  .steps strong { display: block; font-size: 17px; }
+  .steps span { color: var(--muted); }
+  code { font: 14px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--soft); border: 1px solid var(--line); padding: 1px 6px; border-radius: 5px; overflow-wrap: anywhere; }
+
+  /* Requirements table */
+  .req { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .req th, .req td { text-align: left; padding: 14px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .req th { width: 38%; font-weight: 600; padding-right: 16px; }
+  .req td { color: var(--muted); }
+
+  /* Release notes */
+  .rel { border-top: 1px solid var(--line); }
+  .rel article { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 24px; padding: 28px 0; border-bottom: 1px solid var(--line); }
+  .rel .v { font-weight: 800; font-size: 20px; }
+  .rel .d { color: var(--muted); font-size: 14px; }
+  .rel .tag { display: inline-block; margin-top: 8px; background: var(--gold); color: var(--navy); font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 99px; }
+  .rel h3 { margin: 0 0 8px; font-size: 18px; }
+  .rel ul { margin: 0; padding-left: 1.15em; color: var(--muted); }
+  .rel li { margin: 6px 0; }
+  .rel li::marker { color: var(--blue); }
+  @media (max-width: 640px) { .rel article { grid-template-columns: minmax(0, 1fr); gap: 8px; } }
+  .more { margin-top: 24px; font-weight: 600; }
+
+  /* Statement Studio */
+  .prod { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 28px; align-items: center;
+          background: var(--navy); color: #fff; border-radius: 16px; padding: 36px; }
+  .prod .ico { width: 64px; height: 64px; border-radius: 14px; background: var(--navy-2); border: 1px solid var(--navy-line); display: grid; place-items: center; color: var(--gold); }
+  .prod .ico svg { width: 32px; height: 32px; }
+  .prod h3 { margin: 0 0 4px; font-size: 24px; font-weight: 800; }
+  .prod p { margin: 0; color: #c5cbd8; }
+  .prod .pv { color: #9aa3b5; font-size: 14px; margin-top: 6px; }
+  .prod .acts { display: flex; flex-direction: column; gap: 10px; }
+  .btn { display: inline-flex; justify-content: center; align-items: center; gap: 8px; padding: 13px 20px; border-radius: 10px;
+         font-weight: 600; font-size: 15px; text-decoration: none; white-space: nowrap; }
+  .btn.gold { background: var(--gold); color: var(--navy); }
+  .btn.gold:hover { background: var(--gold-hover); }
+  .btn.ghost { color: #fff; border: 1px solid var(--navy-line); }
+  .btn.ghost:hover { background: var(--navy-2); }
+  @media (prefers-color-scheme: dark) { .prod { border: 1px solid var(--navy-line); background: var(--navy-2); } }
+  @media (max-width: 760px) { .prod { grid-template-columns: minmax(0, 1fr); padding: 28px 22px; } .prod .acts { flex-direction: row; flex-wrap: wrap; } }
+
+  /* Footer */
+  footer { background: var(--navy); color: #9aa3b5; padding: 56px 0 40px; font-size: 15px; }
+  footer .wrap { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr)); gap: 40px; }
+  footer h4 { color: #fff; font-size: 14px; margin: 0 0 12px; font-weight: 600; }
+  footer ul { list-style: none; margin: 0; padding: 0; }
+  footer li { margin: 8px 0; }
+  footer a { color: #c5cbd8; text-decoration: none; }
+  footer a:hover { color: #fff; text-decoration: underline; }
+  .sig { margin-top: 20px; }
+  .sig small { display: block; font-size: 13px; color: #7d879b; }
+  .sig .name { font-family: Caveat, "Segoe Script", "Brush Script MT", cursive; font-size: 40px; line-height: 1; color: var(--gold); display: inline-block; transform: rotate(-3deg); margin: 6px 0 4px; }
+  .sig a { color: #c5cbd8; font-size: 14px; }
+  .legal { grid-column: 1 / -1; border-top: 1px solid var(--navy-line); padding-top: 24px; font-size: 13px; color: #7d879b; }
+  @media (max-width: 760px) { footer .wrap { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
+
+  /* Password dialog */
+  dialog { border: 0; border-radius: 16px; padding: 0; width: min(420px, calc(100vw - 32px)); background: var(--bg); color: var(--ink); box-shadow: 0 30px 80px rgba(0,0,0,.4); }
+  dialog::backdrop { background: rgba(10, 13, 20, .6); }
+  dialog form { padding: 28px; }
+  dialog h3 { margin: 0 0 6px; font-size: 22px; font-weight: 800; }
+  dialog p { margin: 0 0 18px; color: var(--muted); font-size: 15px; }
+  dialog label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; }
+  dialog input { width: 100%; font: inherit; font-size: 18px; letter-spacing: .2em; padding: 12px 14px; border-radius: 10px;
+                 border: 1px solid var(--line); background: var(--soft); color: var(--ink); }
+  dialog input:focus { outline: 3px solid var(--blue); outline-offset: 1px; }
+  dialog .err { color: #d14343; font-size: 14px; min-height: 1.4em; margin: 8px 0 0; }
+  @media (prefers-color-scheme: dark) { dialog .err { color: #ff8a8a; } }
+  dialog .row { display: flex; gap: 10px; justify-content: flex-end; margin-top: 14px; }
+  dialog button { font: inherit; font-weight: 600; font-size: 15px; padding: 12px 20px; border-radius: 10px; cursor: pointer; border: 1px solid var(--line); background: transparent; color: var(--ink); min-height: 44px; }
+  dialog button.go { background: var(--navy); color: #fff; border-color: var(--navy); }
+  @media (prefers-color-scheme: dark) { dialog button.go { background: var(--gold); color: var(--navy); border-color: var(--gold); } }
+  dialog button:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
 </style>
 </head>
 <body>
-<main>
-  <h1>Downloads</h1>
-  <p class="lede">Every link on this page always serves the newest version. Each time a change is
-    pushed to GitHub, the download updates by itself, so there is nothing to wait for.</p>
 
-  <!-- VaultBook -->
-  <section class="card" aria-labelledby="vb-title">
-    <header>
-      <img src="/VaultBook/app/icons/icon-192.png" alt="" width="52" height="52">
-      <div>
-        <h2 id="vb-title">Latest VaultBook</h2>
-        <p class="version" id="vb-ver" aria-live="polite">Newest version</p>
-      </div>
-    </header>
-    <p>Double-entry bookkeeping for US small businesses that runs entirely on your computer.
-      No installation, no internet, no account.</p>
-    <div class="actions">
-      <!-- Works without JavaScript: always the newest source on the main branch. -->
-      <a class="btn primary" id="vb-dl" href="https://github.com/dixi7t/VaultBook/archive/refs/heads/main.zip" download>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-        Download full source (.zip)
-      </a>
-      <a class="btn secondary" href="/VaultBook/">Open in browser</a>
-    </div>
-    <details id="vb-notes" hidden>
-      <summary id="vb-notes-title">What's new</summary>
-      <ul id="vb-notes-list"></ul>
-      <p class="small"><a href="https://github.com/dixi7t/VaultBook/blob/main/app/CHANGELOG.txt">Full changelog</a></p>
-    </details>
-    <details>
-      <summary>How to run it</summary>
-      <ol>
-        <li>Extract the zip to any folder.</li>
-        <li>Open the <code>app</code> folder and double-click <code>index.html</code>.</li>
-        <li>Use Google Chrome or Microsoft Edge in a normal window (not InPrivate or Incognito).</li>
-      </ol>
-    </details>
-  </section>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="/VaultBook/app/icons/icon-192.png" alt="" width="32" height="32">VaultBook</a>
+    <nav aria-label="Page">
+      <a class="opt" href="#install">Install</a>
+      <a class="opt" href="#requirements">Requirements</a>
+      <a href="#releases">Release notes</a>
+      <a class="opt" href="#pdf">PDF</a>
+    </nav>
+  </div>
+</header>
 
-  <!-- PDF / Statement Studio -->
-  <section class="card" aria-labelledby="pdf-title">
-    <header>
-      <span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
       <div>
-        <h2 id="pdf-title">Latest PDF</h2>
-        <p class="version" id="pdf-ver" aria-live="polite">Statement Studio · newest version</p>
+        <h1>Bookkeeping that stays on your computer.</h1>
+        <p class="lede">VaultBook is double-entry accounting for US small businesses. Invoices, bills, banking, payroll and reports, all offline, with no account and no subscription.</p>
+        <a class="cta" id="vb-dl" href="#download" data-dl="vb">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+          <span id="vb-cta">Download VaultBook</span>
+        </a>
+        <ul class="meta">
+          <li>Version <b id="vb-v">latest</b></li>
+          <li>Released <b id="vb-d">recently</b></li>
+          <li>Full source, .zip</li>
+          <li>Windows · macOS · Linux</li>
+        </ul>
+        <p class="alt">No download needed? <a href="/VaultBook/">Open VaultBook in your browser →</a></p>
       </div>
-    </header>
-    <p>Turn bank statement PDFs into clean spreadsheets, offline in your browser.</p>
-    <div class="actions">
-      <a class="btn primary" href="https://dixi7t.github.io/pdf/">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg>
-        Open Latest PDF
-      </a>
-      <a class="btn secondary" href="https://github.com/dixi7t/pdf/archive/refs/heads/main.zip" download>Download full source (.zip)</a>
+      <div class="shot">
+        <div class="frame">
+          <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+          <img src="vaultbook-dashboard.webp" width="1600" height="1000" alt="The VaultBook dashboard with profit and loss, expenses, bank accounts and invoices for a demo company">
+        </div>
+      </div>
     </div>
   </section>
 
-  <footer>Source on GitHub: <a href="https://github.com/dixi7t/VaultBook">VaultBook</a> ·
-    <a href="https://github.com/dixi7t/pdf">PDF</a></footer>
+  <div class="facts">
+    <div class="wrap">
+      <div><strong>Works offline</strong><span>Your books never leave your device.</span></div>
+      <div><strong>No account</strong><span>Open it and start. Nothing to sign up for.</span></div>
+      <div><strong>Always current</strong><span>Every download is the newest build.</span></div>
+      <div><strong>Your backups</strong><span>Back up and restore to a file anytime.</span></div>
+    </div>
+  </div>
+
+  <section class="band" id="install">
+    <div class="wrap grid2">
+      <div>
+        <h2>Install in a minute</h2>
+        <p class="sub">There is no installer. VaultBook runs in your web browser straight from the folder you download.</p>
+        <ol class="steps">
+          <li><strong>Download the zip</strong><span>Use the button above. It always gives you the newest version.</span></li>
+          <li><strong>Extract it</strong><span>Right-click the zip and choose Extract All, or double-click it on a Mac.</span></li>
+          <li><strong>Open VaultBook</strong><span>In the extracted folder, open <code>app</code> and double-click <code>index.html</code>.</span></li>
+          <li><strong>Upgrading?</strong><span>Back up from Settings and backup first, then extract the new zip and restore if needed.</span></li>
+        </ol>
+      </div>
+      <div id="requirements">
+        <h2>Requirements</h2>
+        <p class="sub">Anything that runs a current Chromium browser.</p>
+        <table class="req">
+          <tr><th scope="row">Operating system</th><td>Windows 10 or 11, macOS 12 or later, or Linux</td></tr>
+          <tr><th scope="row">Browser</th><td>Google Chrome or Microsoft Edge, in a normal window (not InPrivate or Incognito, which erase data)</td></tr>
+          <tr><th scope="row">Internet</th><td>Not needed after download</td></tr>
+          <tr><th scope="row">Storage</th><td>Saved in your browser on this computer. Back up to a file to move it.</td></tr>
+          <tr><th scope="row">QuickBooks import</th><td>Optional QuickBooks Desktop connector for Windows is included in the zip</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="band soft" id="releases">
+    <div class="wrap">
+      <h2>Release notes</h2>
+      <p class="sub">What changed in the latest versions. The download button always matches the newest one.</p>
+      <div class="rel" id="rel">
+        <article><div><div class="v">Latest</div></div><div><p style="margin:0;color:var(--muted)">Loading release notes… If they don't appear, see the <a href="https://github.com/dixi7t/VaultBook/blob/main/app/CHANGELOG.txt">full changelog</a>.</p></div></article>
+      </div>
+      <p class="more"><a href="https://github.com/dixi7t/VaultBook/blob/main/app/CHANGELOG.txt">Full changelog →</a></p>
+    </div>
+  </section>
+
+  <section class="band" id="pdf">
+    <div class="wrap">
+      <h2>Also available</h2>
+      <p class="sub">A companion tool for getting bank statements into your books.</p>
+      <div class="prod">
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></div>
+        <div>
+          <h3>Statement Studio (PDF)</h3>
+          <p>Turn bank statement PDFs into clean spreadsheets, offline in your browser.</p>
+          <p class="pv" id="pdf-ver">Latest version</p>
+        </div>
+        <div class="acts">
+          <a class="btn gold" href="https://dixi7t.github.io/pdf/">Open latest PDF</a>
+          <a class="btn ghost" href="#download" data-dl="pdf">Download source (.zip)</a>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="brand" href="#top"><img src="/VaultBook/app/icons/icon-192.png" alt="" width="32" height="32">VaultBook</a>
+      <div class="sig">
+        <small>Designed and built by</small>
+        <span class="name">Dixit</span><br>
+        <a href="https://github.com/dixi7t">github.com/dixi7t</a>
+      </div>
+    </div>
+    <div>
+      <h4>Download</h4>
+      <ul>
+        <li><a href="#download" data-dl="vb">Latest VaultBook</a></li>
+        <li><a href="https://dixi7t.github.io/pdf/">Latest PDF</a></li>
+        <li><a href="/VaultBook/">Open in browser</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Project</h4>
+      <ul>
+        <li><a href="https://github.com/dixi7t/VaultBook">Source code</a></li>
+        <li><a href="https://github.com/dixi7t/VaultBook/blob/main/app/CHANGELOG.txt">Changelog</a></li>
+        <li><a href="https://github.com/dixi7t/pdf">Statement Studio source</a></li>
+      </ul>
+    </div>
+    <p class="legal">© <span id="yr">2026</span> Dixit. VaultBook is independent software and is not affiliated with Intuit or QuickBooks.</p>
+  </div>
+</footer>
+
+<dialog id="pw" aria-labelledby="pw-title">
+  <form id="pw-form" method="dialog">
+    <h3 id="pw-title">Enter download password</h3>
+    <p id="pw-what">Enter the password to start the download.</p>
+    <label for="pw-input">Password</label>
+    <input id="pw-input" type="password" inputmode="numeric" autocomplete="off" required>
+    <p class="err" id="pw-err" role="alert"></p>
+    <div class="row">
+      <button type="button" id="pw-cancel">Cancel</button>
+      <button type="submit" class="go">Download</button>
+    </div>
+  </form>
+</dialog>
+
 <script>
-(function () {
-  var $ = function (id) { return document.getElementById(id); };
-  function fmtDate(d) {
+{
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const fmt = d => {
     d = typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d) ? new Date(d + 'T12:00:00') : new Date(d);
     return isNaN(d) ? '' : d.toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
-  }
+  };
+  $('yr').textContent = new Date().getFullYear();
 
-  // VaultBook: version, date and notes from the top entry of the changelog on main.
-  // raw.githubusercontent.com has no API rate limit, so this works for every visitor.
+  // Download password. A static page can't keep a secret, so this is a soft gate: it stores only
+  // a SHA-256 hash and keeps the zip addresses out of the page's links.
+  const PW_HASH = 'fc723b73b9c4be1858c72fee83063dcb3c5d7288efd0076257bb100b6234b145';
+  const FILES = {
+    vb: { url: 'https://github.com/dixi7t/' + 'VaultBook/archive/refs/heads/main.zip', name: 'VaultBook' },
+    pdf: { url: 'https://github.com/dixi7t/' + 'pdf/archive/refs/heads/main.zip', name: 'Statement Studio source' }
+  };
+  const sha = async t => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))]
+    .map(b => b.toString(16).padStart(2, '0')).join('');
+  const dlg = $('pw'), inp = $('pw-input'), err = $('pw-err');
+  let want = null;
+  const start = k => { const a = document.createElement('a'); a.href = FILES[k].url; a.download = ''; document.body.appendChild(a); a.click(); a.remove(); };
+  document.querySelectorAll('[data-dl]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    want = a.dataset.dl;
+    if (sessionStorage.getItem('vb-dl-ok') === PW_HASH) return start(want);
+    $('pw-what').textContent = 'Enter the password to download ' + FILES[want].name + '.';
+    inp.value = ''; err.textContent = '';
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+    inp.focus();
+  }));
+  $('pw-cancel').addEventListener('click', () => dlg.close());
+  $('pw-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    if (await sha('vaultbook-dl:' + inp.value.trim()) === PW_HASH) {
+      sessionStorage.setItem('vb-dl-ok', PW_HASH);
+      dlg.close(); start(want);
+    } else {
+      err.textContent = 'That password is not correct. Try again.';
+      inp.select();
+    }
+  });
+
+  // VaultBook: version, date and notes from the changelog on main (raw.githubusercontent.com has no rate limit).
   fetch('https://raw.githubusercontent.com/dixi7t/VaultBook/main/app/CHANGELOG.txt', { cache: 'no-store' })
-    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
-    .then(function (text) {
-      var lines = text.split(/\r?\n/);
-      var head = /^(\d+\.\d+(?:\.\d+)?)\s+\((\d{4}-\d{2}-\d{2})\)\s*(.*)$/;
-      var start = -1, m;
-      for (var i = 0; i < lines.length; i++) { if ((m = head.exec(lines[i]))) { start = i; break; } }
-      if (start < 0) return;
-      $('vb-ver').textContent = 'Version ' + m[1] + ' · updated ' + fmtDate(m[2]);
-      $('vb-dl').setAttribute('aria-label', 'Download VaultBook ' + m[1] + ' full source as a zip file');
-      if (m[3]) $('vb-notes-title').textContent = "What's new in " + m[1] + ': ' + m[3];
-      var items = [], cur = null;
-      for (var j = start + 1; j < lines.length; j++) {
-        var l = lines[j];
-        if (head.test(l)) break;
-        if (/^\s*-{5,}\s*$/.test(l)) continue;
-        var b = /^\s*\*\s+(.*)$/.exec(l);
-        if (b) { cur = b[1]; items.push(cur); }
-        else if (cur !== null && l.trim()) { items[items.length - 1] += ' ' + l.trim(); }
-        else if (!l.trim()) { cur = null; }
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+    .then(text => {
+      const head = /^(\d+\.\d+(?:\.\d+)?)\s+\((\d{4}-\d{2}-\d{2})\)\s*(.*)$/;
+      const rel = []; let cur = null, item = null;
+      for (const l of text.split(/\r?\n/)) {
+        const m = head.exec(l);
+        if (m) { if (rel.length === 4) break; cur = { v: m[1], d: m[2], t: m[3], items: [] }; rel.push(cur); item = null; continue; }
+        if (!cur || /^\s*-{5,}\s*$/.test(l)) continue;
+        const b = /^\s*\*\s+(.*)$/.exec(l);
+        if (b) { item = b[1]; cur.items.push(item); }
+        else if (item !== null && l.trim()) cur.items[cur.items.length - 1] += ' ' + l.trim();
+        else if (!l.trim()) item = null;
       }
-      if (items.length) {
-        items.slice(0, 8).forEach(function (t) { var li = document.createElement('li'); li.textContent = t; $('vb-notes-list').appendChild(li); });
-        $('vb-notes').hidden = false;
-      }
+      if (!rel.length) return;
+      const top = rel[0];
+      $('vb-v').textContent = top.v;
+      $('vb-d').textContent = fmt(top.d);
+      $('vb-cta').textContent = 'Download VaultBook ' + top.v;
+      $('rel').innerHTML = rel.map((r, i) =>
+        '<article><div><div class="v">' + esc(r.v) + '</div><div class="d">' + esc(fmt(r.d)) + '</div>' +
+        (i === 0 ? '<span class="tag">Latest</span>' : '') + '</div><div>' +
+        (r.t ? '<h3>' + esc(r.t) + '</h3>' : '') +
+        '<ul>' + r.items.slice(0, i === 0 ? 8 : 4).map(t => '<li>' + esc(t) + '</li>').join('') + '</ul></div></article>'
+      ).join('');
     })
-    .catch(function () {});
+    .catch(() => {});
 
-  // PDF: version from the page title (first 4 KB only; the page itself is large),
-  // date from the latest commit on main. Either may fail quietly.
-  var pdfVer = '', pdfDate = '';
-  function showPdf() {
-    var parts = ['Statement Studio'];
-    if (pdfVer) parts.push('version ' + pdfVer);
-    if (pdfDate) parts.push('updated ' + pdfDate);
-    $('pdf-ver').textContent = parts.length > 1 ? parts.join(' · ') : 'Statement Studio · newest version';
-  }
+  // Statement Studio: version from the page title (reads only the first few KB), date from the last commit.
+  let pv = '', pd = '';
+  const showPdf = () => { $('pdf-ver').textContent = [pv && 'Version ' + pv, pd && 'updated ' + pd].filter(Boolean).join(' · ') || 'Latest version'; };
   fetch('https://raw.githubusercontent.com/dixi7t/pdf/main/index.html', { headers: { Range: 'bytes=0-4095' }, cache: 'no-store' })
-    .then(function (r) {
+    .then(r => {
       if (!r.ok) throw new Error(r.status);
-      // Read only the start, even if the server ignores Range, then stop the download.
       if (!r.body || !r.body.getReader) return r.text();
-      var reader = r.body.getReader(), dec = new TextDecoder(), acc = '';
-      function pump() {
-        return reader.read().then(function (x) {
-          if (!x.done) acc += dec.decode(x.value, { stream: true });
-          if (x.done || acc.length >= 4096) { reader.cancel().catch(function () {}); return acc; }
-          return pump();
-        });
-      }
+      const rd = r.body.getReader(), dec = new TextDecoder(); let acc = '';
+      const pump = () => rd.read().then(x => {
+        if (!x.done) acc += dec.decode(x.value, { stream: true });
+        if (x.done || acc.length >= 4096) { rd.cancel().catch(() => {}); return acc; }
+        return pump();
+      });
       return pump();
     })
-    .then(function (t) { var m = /<title>[^<]*?\bV(\d+(?:\.\d+)+)/i.exec(t.slice(0, 8192)); if (m) { pdfVer = m[1]; showPdf(); } })
-    .catch(function () {});
+    .then(t => { const m = /<title>[^<]*?\bV(\d+(?:\.\d+)+)/i.exec(t.slice(0, 8192)); if (m) { pv = m[1]; showPdf(); } })
+    .catch(() => {});
   fetch('https://api.github.com/repos/dixi7t/pdf/commits/main', { headers: { Accept: 'application/vnd.github+json' } })
-    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(function (c) { var d = c && c.commit && c.commit.committer && c.commit.committer.date; if (d) { pdfDate = fmtDate(d); showPdf(); } })
-    .catch(function () {});
-})();
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(c => { const d = c?.commit?.committer?.date; if (d) { pd = fmt(d); showPdf(); } })
+    .catch(() => {});
+}
 </script>
 </body>
 </html>
