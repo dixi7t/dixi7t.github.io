@@ -127,6 +127,7 @@
   .prod h3 { margin: 0 0 4px; font-size: 24px; font-weight: 800; }
   .prod p { margin: 0; color: #c5cbd8; }
   .prod .pv { color: #9aa3b5; font-size: 14px; margin-top: 6px; }
+  .prod .exe-note { font-size: 14px; margin-top: 10px; max-width: 52ch; }
   .prod .acts { display: flex; flex-direction: column; gap: 10px; }
   .btn { display: inline-flex; justify-content: center; align-items: center; gap: 8px; padding: 13px 20px; border-radius: 10px;
          font-weight: 600; font-size: 15px; text-decoration: none; white-space: nowrap; }
@@ -267,9 +268,11 @@
           <h3>Statement Studio (PDF)</h3>
           <p>Turn bank statement PDFs into clean spreadsheets, offline in your browser.</p>
           <p class="pv" id="pdf-ver">Latest version</p>
+          <p class="exe-note">Windows app: one file, no install. Double-click to open; works with no internet and updates itself when online. If Windows says it protected your PC, click <strong>More info</strong>, then <strong>Run anyway</strong>.</p>
         </div>
         <div class="acts">
-          <a class="btn gold" href="https://dixi7t.github.io/pdf/">Open latest PDF</a>
+          <a class="btn gold" href="#download" data-dl="pdfexe">Download for Windows (.exe)</a>
+          <a class="btn ghost" href="https://dixi7t.github.io/pdf/">Open latest PDF</a>
           <a class="btn ghost" href="#download" data-dl="pdf">Download source (.zip)</a>
         </div>
       </div>
@@ -292,6 +295,7 @@
       <ul>
         <li><a href="#download" data-dl="vb">Latest VaultBook</a></li>
         <li><a href="https://dixi7t.github.io/pdf/">Latest PDF</a></li>
+        <li><a href="#download" data-dl="pdfexe">Statement Studio for Windows</a></li>
         <li><a href="/VaultBook/">Open in browser</a></li>
       </ul>
     </div>
@@ -334,7 +338,8 @@
   const PW_HASH = 'fc723b73b9c4be1858c72fee83063dcb3c5d7288efd0076257bb100b6234b145';
   const FILES = {
     vb: { url: 'https://github.com/dixi7t/' + 'VaultBook/archive/refs/heads/main.zip', name: 'VaultBook' },
-    pdf: { url: 'https://github.com/dixi7t/' + 'pdf/archive/refs/heads/main.zip', name: 'Statement Studio source' }
+    pdf: { url: 'https://github.com/dixi7t/' + 'pdf/archive/refs/heads/main.zip', name: 'Statement Studio source' },
+    pdfexe: { url: 'https://github.com/dixi7t/' + 'pdf/releases/latest/download/Statement-Studio-Portable.exe', name: 'Statement Studio for Windows' }
   };
   const sha = async t => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))]
     .map(b => b.toString(16).padStart(2, '0')).join('');
